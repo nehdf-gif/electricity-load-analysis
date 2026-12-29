@@ -25,3 +25,18 @@ To be completed after exploratory analysis.
 1. pip install -r requirements.txt
 2. Download the dataset from Kaggle and place the CSV files in data/raw/
 3. Run the notebooks in order
+
+## Data Preprocessing Plan
+
+This project uses the raw dataset (`electricity_load_raw.csv`, 699 MB, 379 columns:
+one timestamp, 370 individual customers, and calendar features) instead of the
+pre-cleaned version, in order to perform the full preprocessing pipeline manually.
+
+- [ ] Load the raw data with parsed datetime index
+- [ ] Inspect shape, data types and memory usage
+- [ ] Check timestamps: duplicated index entries and gaps in the 15-minute frequency
+- [ ] Check missing values per column
+- [ ] Check outliers: negative consumption values and customers with only zeros
+- [ ] Rebuild `total_load` by summing all customer columns
+- [ ] Rebuild `connected_customers` by counting customers with consumption above zero
+- [ ] Validate the rebuilt columns against the provided clean dataset
